@@ -1,0 +1,27 @@
+:root{--bg:#0f1724;--card:#0b1220;--accent:#519cff;--accent2:#904bb8;--muted:#9aa6b2}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+body{background:linear-gradient(135deg,var(--accent) 0%, var(--accent2) 100%);padding:28px;color:#e6eef8}
+.wrap{max-width:980px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:20px}
+.muted{color:rgba(230,238,248,0.8)}
+.card{background:rgba(7,11,18,0.85);border-radius:12px;padding:18px;margin-top:16px;box-shadow:0 6px 24px rgba(2,6,23,0.45)}
+.drop{display:block;border:2px dashed rgba(255,255,255,0.06);padding:22px;text-align:center;border-radius:8px;cursor:pointer}
+.drop input{display:none}
+.row{display:flex;gap:12px;margin-top:12px}
+.col{flex:1}
+video{width:100%;height:200px;background:#000;border-radius:6px}
+.controls{margin-top:12px}
+.controls label{display:block;margin-bottom:6px}
+input[type=range]{width:100%}
+.btns{display:flex;gap:8px;margin-top:8px}
+button, .button{background:#1e293b;border:none;padding:10px 14px;border-radius:8px;color:#dff1ff;cursor:pointer}
+.button.disabled{opacity:0.45;pointer-events:none}
+.progressRow{display:flex;gap:10px;align-items:center;margin-top:10px}
+progress{flex:1;height:14px}
+#status{min-width:200px;font-size:13px;color:var(--muted)}
+details{margin-top:12px;color:var(--muted)}
+footer{margin-top:10px;text-align:center;color:rgba(230,238,248,0.8)}
+
+
+@media (max-width:700px){.row{flex-direction:column}video{height:180px}}

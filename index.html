@@ -1,0 +1,69 @@
+<!doctype html>
+<head>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+<header>
+<h1>Video Noise Reducer (Browser-only MVP)</h1>
+<p class="muted">Upload a video → browser cleans audio → preview & download. No files leave the machine.</p>
+</header>
+
+
+<section class="card upload">
+<label class="drop" id="dropZone">
+<input id="fileInput" type="file" accept="video/*">
+<strong>Drop a video here</strong>
+<small>or click to choose a file (MP4 recommended)</small>
+</label>
+
+
+<div class="row">
+<div class="col">
+<h3>Original</h3>
+<video id="origVideo" controls></video>
+</div>
+<div class="col">
+<h3>Processed</h3>
+<video id="procVideo" controls></video>
+</div>
+</div>
+
+
+<div class="controls">
+<label>Noise reduction strength: <span id="strengthLabel">0.6</span></label>
+<input id="strength" type="range" min="0" max="1" step="0.01" value="0.6">
+
+
+<div class="btns">
+<button id="processBtn" disabled>Start processing</button>
+<a id="downloadBtn" class="button disabled" download="denoised.mp4">Download cleaned video</a>
+</div>
+
+
+<div class="progressRow">
+<progress id="progressbar1" value="0" max="100"></progress>
+<div id="status">Waiting for file...</div>
+</div>
+</div>
+
+
+<details>
+<summary>Notes</summary>
+<ul>
+<li>Processing happens fully in your browser.</li>
+<li>Large files may take time or run out of memory; keep test files short (<2 minutes) while developing.</li>
+</ul>
+</details>
+</section>
+
+
+<footer>
+<small class="muted">Built as a proof-of-concept — replace the denoiser with a WASM ML model later for higher quality.</small>
+</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.11.3/dist/ffmpeg.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
